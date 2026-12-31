@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"> <!-- keeps Google from listing this page -->
+<title>Admin | directed drama</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,700..900&family=DM+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<header class="top">
+  <strong>directed drama <span>admin</span></strong>
+  <button id="logout" class="btn small line" type="button" hidden>Log out</button>
+</header>
+
+<main>
+
+  <!-- LOGIN -->
+  <section id="view-login" class="panel narrow" hidden>
+    <h1>Welcome back</h1>
+    <p class="muted">Log in to change the photos on your website.</p>
+    <form id="login-form" novalidate>
+      <label for="email">Email<input id="email" type="email" autocomplete="username" required></label>
+      <label for="password">Password<input id="password" type="password" autocomplete="current-password" required></label>
+      <button class="btn" type="submit" id="login-btn">Log in</button>
+      <p class="msg" id="login-msg" role="alert"></p>
+      <button class="link" type="button" id="forgot">Forgot password?</button>
+    </form>
+  </section>
+
+  <!-- SET NEW PASSWORD (opens from the reset email link) -->
+  <section id="view-reset" class="panel narrow" hidden>
+    <h1>Choose a new password</h1>
+    <form id="reset-form" novalidate>
+      <label for="newpass">New password (at least 10 characters)<input id="newpass" type="password" autocomplete="new-password"></label>
+      <button class="btn" type="submit">Save password</button>
+      <p class="msg" id="reset-msg" role="alert"></p>
+    </form>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="view-dash" hidden>
+    <h1>Site settings</h1>
+    <p class="muted">Photos below, then projects. Choose a photo, drag it and zoom until it looks right in the frame, describe it, and press Save.</p>
+    <div class="cards" id="cards"></div>
+
+    <h2 class="dash-head">Projects</h2>
+    <div class="dash-row"><button class="btn" id="add-project" type="button">+ Add project</button></div>
+    <div class="cards" id="projects-list"></div>
+
+    <h2 class="dash-head">Contact details</h2>
+    <div class="box">
+      <div class="label">Email, WhatsApp &amp; social links</div>
+      <label for="set-email">Email address<input id="set-email" type="email" placeholder="hello@your-domain.com"></label>
+      <label for="set-whatsapp">WhatsApp number<input id="set-whatsapp" type="tel" placeholder="+91 98765 43210"></label>
+      <label for="set-instagram">Instagram link<input id="set-instagram" type="url" placeholder="https://instagram.com/directeddrama"></label>
+      <label for="set-linkedin">LinkedIn link<input id="set-linkedin" type="url" placeholder="https://linkedin.com/in/..."></label>
+      <p class="msg" id="set-msg" role="alert"></p>
+      <button class="btn blue" id="set-save" type="button">Save contact details</button>
+    </div>
+
+    <h2 class="dash-head">Page visibility</h2>
+    <div class="box">
+      <div class="label">Which pages show on the website</div>
+      <div class="toggle-row"><label>Clients page</label><button class="toggle" id="page-clients-visible" type="button">On</button></div>
+      <div class="toggle-row"><label>Featured work on Home</label><button class="toggle" id="page-featured-visible" type="button">On</button></div>
+    </div>
+
+    <h2 class="dash-head">Clients</h2>
+    <div class="box">
+      <div class="label">Client brands (one row per client)</div>
+      <div class="dash-row"><button class="btn" id="add-client" type="button">+ Add client</button></div>
+      <div class="cards" id="clients-list"></div>
+    </div>
+
+    <!-- Project editor (shown in place of the project list when adding / editing) -->
+    <section id="project-editor" hidden>
+      <button class="btn small line" id="back-to-projects" type="button">&larr; Back to projects</button>
+      <form id="project-form" novalidate>
+        <h1 class="project-editor-title" id="editor-title">New project</h1>
+        <p class="project-editor-sub">Fill in the project, upload a cover image, and switch "Featured" on if you want it on the home page.</p>
+
+        <div class="editor-box">
+
+          <!-- Box: Details -->
+          <div class="box">
+            <div class="label">Details</div>
+            <label for="proj-title">Project / brand name<input id="proj-title" type="text" required placeholder="e.g. Chai &amp; Co."></label>
+            <label for="proj-category">Category<input id="proj-category" type="text" list="proj-cats" placeholder="e.g. Reels"></label>
+            <datalist id="proj-cats">
+              <option value="Reels"><option value="Brand"><option value="Product"><option value="Collabs">
+            </datalist>
+            <label for="proj-challenge">The challenge<input id="proj-challenge" type="text" placeholder="What the client needed"></label>
+            <label for="proj-did">What I did<input id="proj-did" type="text" placeholder="What you delivered"></label>
+          </div>
+
+          <!-- Box: Result -->
+          <div class="box">
+            <div class="label">Result</div>
+            <div class="row result-inputs">
+              <div><label class="lab">Number<input id="proj-result-num" type="text" placeholder="e.g. 3x"></label></div>
+              <div><label class="lab">Description<input id="proj-result-text" type="text" placeholder="e.g. profile visits in two months"></label></div>
+            </div>
+          </div>
+
+          <!-- Box: Media & publish -->
+          <div class="box">
+            <div class="label">Media &amp; publish</div>
+            <label for="proj-reel">Instagram reel link<input id="proj-reel" type="url" placeholder="https://instagram.com/.../reel/..."></label>
+            <label class="proj-feat"><input type="checkbox" id="proj-featured"> <b>Featured</b> &mdash; show this on the home page</label>
+            <label for="proj-cover">Cover image<input id="proj-cover" type="file" accept="image/jpeg,image/png,image/webp"></label>
+            <div id="proj-cover-preview" class="preview rect"></div>
+            <div id="proj-cover-controls" hidden>
+              <div class="zoom-row"><label>Zoom (drag the photo to move it)<input id="proj-zoom" type="range" min="1" max="3" step="0.01" value="1" disabled></label><button class="btn small line" id="proj-reset" type="button" disabled>Reset</button></div>
+              <label for="proj-cover-alt">Describe the photo (for screen readers and Google)<input id="proj-cover-alt" type="text" maxLength="160" placeholder="e.g. Manjiri smiling with a laptop"></label>
+            </div>
+          </div>
+
+        </div>
+
+        <p class="msg" id="proj-msg" role="alert"></p>
+        <div class="dash-row">
+          <button class="btn blue" id="proj-save" type="button">Save project</button>
+          <button class="btn danger" id="proj-delete" type="button" hidden>Delete project</button>
+          <button class="btn line" id="proj-cancel" type="button">Cancel</button>
+        </div>
+      </form>
+    </section>
+  </section>
+
+</main>
+
+<div id="toast" role="status" aria-live="polite" hidden></div>
+
+<!-- The Supabase library (pinned to one exact version) -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
